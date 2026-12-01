@@ -81,6 +81,22 @@ main.band{padding-top:clamp(22px,3vw,40px);background-image:radial-gradient(circ
 .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
 .legend li{display:flex;align-items:center;gap:8px}
 .legend svg{width:22px;height:22px}
+.explore{background:var(--orange2);border-top:1px solid var(--line)}
+.explore h2{font-size:clamp(26px,3.6vw,36px);line-height:1.1;margin:0 0 6px}
+.explore .lead{margin:0 0 22px;color:var(--soft);max-width:60ch}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lk{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:inset 0 -4px 0 var(--line);transition:transform .2s}
+.lk:hover{transform:translateY(-3px);border-color:var(--orange)}
+.lk:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.lk svg{width:56px;height:56px;overflow:visible}
+.lk b{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;line-height:1.15}
+.lk span{font-size:15px;color:var(--soft)}
+.lk em{font-style:normal;font-weight:800;color:var(--orange);font-size:15px;margin-top:auto}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:22px;border-radius:99px;background:var(--green);color:#fff;font-weight:800;text-decoration:none}
+.cta:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.brand a{color:#fff;text-decoration:none}
+@media(max-width:860px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.lk svg{width:44px;height:44px}.lk b{font-size:17px}}
 footer{background:var(--green2);border-top:1px solid var(--line)}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
 footer h3{margin:0 0 6px;font-size:20px}
@@ -124,7 +140,7 @@ dialog::backdrop{background:rgba(10,30,20,.55)}
 <header class="band">
 <div class="snow"></div><svg class="bunting" id="bunting" aria-hidden="true"></svg>
 <div class="wrap">
-<div class="hero"><div><div class="brand"><i id="logo" style="cursor:pointer" title="">VD</i>Nutri Victoria Villalpando Dávalos</div>
+<div class="hero"><div><div class="brand"><i id="logo" style="cursor:pointer" title="">VD</i><a href="https://nutriologavictoriavd.netlify.app/">Nutri Victoria Villalpando Dávalos</a></div>
 <h1>Adviento para nutrir cuerpo y mente</h1>
 <p class="intro">Del 1 al 25 de diciembre se abre una puertita cada día: un reto pequeño, un ejercicio para tu bienestar emocional, un dato curioso o una receta sencilla. Sin dietas, sin culpa y a tu ritmo.</p>
 <div class="status">
@@ -146,6 +162,20 @@ dialog::backdrop{background:rgba(10,30,20,.55)}
 </ul>
 </div>
 </main>
+
+<section class="explore band" aria-labelledby="ex-t">
+<div class="wrap">
+<h2 id="ex-t">Sigue cuidándote conmigo</h2>
+<p class="lead">El calendario es solo una probadita. En mi sitio encuentras más sobre mi forma de trabajar: nutrición basada en evidencia, sin estigmas y con respeto por tu historia.</p>
+<div class="links">
+<a class="lk" href="https://nutriologavictoriavd.netlify.app/sobre-mi"><svg viewBox="0 0 100 100" data-a="pera"></svg><b>Conoce mi historia</b><span>Quién soy y por qué me dedico a esto.</span><em>Sobre mí →</em></a>
+<a class="lk" href="https://nutriologavictoriavd.netlify.app/consulta"><svg viewBox="0 0 100 100" data-a="jarrito"></svg><b>Agenda tu consulta</b><span>Consulta infantil, para adultos, talleres y charlas.</span><em>Consulta →</em></a>
+<a class="lk" href="https://nutriologavictoriavd.netlify.app/blog"><svg viewBox="0 0 100 100" data-a="mandarina"></svg><b>Lee el blog</b><span>Artículos para cuidarte todo el año.</span><em>Blog →</em></a>
+<a class="lk" href="https://nutriologavictoriavd.netlify.app/testimonios"><svg viewBox="0 0 100 100" data-a="manzana"></svg><b>Testimonios</b><span>Lo que comparten pacientes y sus familias.</span><em>Testimonios →</em></a>
+</div>
+<a class="cta" href="https://nutriologavictoriavd.netlify.app/">Visitar mi sitio web</a>
+</div>
+</section>
 
 <footer class="band">
 <div class="wrap cols">
@@ -207,6 +237,7 @@ jarrito:(c)=>`${sh}<path d="M40 16c-4 6 4 8 0 14M54 12c-4 6 4 8 0 14" stroke="${
 };
 const P=[['gift','#e2453c','#ffc93c'],['mandarina'],['trompo','#2f7fd0','#ffc93c'],['pinata','#ff6fa5','#2f7fd0'],['manzana'],['esfera','#2e9a5c','#e2453c'],['pelota','#f07f1f','#2f7fd0'],['jarrito','#d06b34'],['gift','#2f7fd0','#ff6fa5'],['pera'],['pinata','#ffc93c','#e2453c'],['esfera','#2f7fd0','#ffc93c'],['trompo','#e2453c','#2e9a5c'],['gift','#2e9a5c','#e2453c'],['pelota','#2e9a5c','#ffc93c'],['mandarina'],['pinata','#2f7fd0','#ff6fa5'],['jarrito','#d06b34'],['gift','#ff6fa5','#2e9a5c'],['manzana'],['esfera','#e2453c','#ffc93c'],['trompo','#ffc93c','#e2453c'],['pera'],['gift','#f07f1f','#2f7fd0'],['pinata','#e2453c','#2e9a5c',1]];
 const art=d=>{const[k,c,r,big]=P[d-1];return `<svg viewBox="0 0 100 100">${S[k](c,r,big)}</svg>`};
+document.querySelectorAll('[data-a]').forEach(e=>{e.innerHTML=S[e.dataset.a]('#d06b34')});
 document.getElementById('big').innerHTML=S.pinata('#ff6fa5','#ffc93c',1).replace(/rgba\(0,0,0,\.12\)/,'rgba(0,0,0,.25)');
 const B=document.getElementById('bunting');
 const drawB=()=>{const W=B.clientWidth||800,n=Math.max(7,Math.round(W/70)),w=W/n,cs=['#f07f1f','#ffc93c','#ff6fa5','#2f7fd0','#ffffff','#e2453c'];let o=`<path d="M0 4Q${W/2} 16 ${W} 4" stroke="rgba(255,255,255,.7)" stroke-width="2" fill="none"/>`;const H=B.clientHeight||60;for(let i=0;i<n;i++){const x=i*w+3,y=4+12*(1-((i+.5)/n*2-1)**2)*.5,fw=w-6,fh=H-y-4;o+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M0 0H${fw.toFixed(1)}V${(fh-8).toFixed(1)}L${(fw*.75).toFixed(1)} ${fh.toFixed(1)}L${(fw*.5).toFixed(1)} ${(fh-8).toFixed(1)}L${(fw*.25).toFixed(1)} ${fh.toFixed(1)}L0 ${(fh-8).toFixed(1)}Z" fill="${cs[i%6]}"/><circle cx="${(fw/2).toFixed(1)}" cy="${(fh*.42).toFixed(1)}" r="${(Math.min(fw,fh)*.16).toFixed(1)}" fill="var(--green)"/><path d="M${(fw*.2).toFixed(1)} ${(fh*.2).toFixed(1)}l4 4-4 4-4-4zM${(fw*.8).toFixed(1)} ${(fh*.2).toFixed(1)}l4 4-4 4-4-4z" fill="var(--green)"/></g>`}B.innerHTML=o};
