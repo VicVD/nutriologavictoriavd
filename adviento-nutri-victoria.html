@@ -97,6 +97,23 @@ main.band{padding-top:clamp(22px,3vw,40px);background-image:radial-gradient(circ
 .brand a{color:#fff;text-decoration:none}
 @media(max-width:860px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.lk svg{width:44px;height:44px}.lk b{font-size:17px}}
+#intro{position:fixed;inset:0;z-index:50;background:var(--green);display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:introOut .5s ease 2.5s forwards}
+#intro .snow{position:absolute;inset:0}
+#intro .stage{position:relative;width:min(56vw,260px);aspect-ratio:1}
+#intro svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#intro .box{transform-origin:50% 90%;animation:wiggle .8s ease .15s}
+#intro .lid{transform-origin:50% 40%;animation:lidOff .7s cubic-bezier(.2,.8,.3,1) .9s forwards}
+#intro .glow{opacity:0;transform-origin:50% 45%;animation:glow .9s ease 1.05s forwards}
+#intro .cf{position:absolute;left:50%;top:42%;width:14px;height:14px;border-radius:3px;opacity:0;animation:burst 1.2s cubic-bezier(.15,.7,.3,1) 1.05s forwards}
+#intro p{position:absolute;left:0;right:0;bottom:16%;margin:0;text-align:center;color:#fff;font:600 clamp(22px,5vw,32px)/1.2 Fredoka,sans-serif;opacity:0;animation:txt .5s ease 1.3s forwards;padding:0 16px}
+#intro small{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:14px}
+@keyframes wiggle{0%,100%{transform:none}20%{transform:rotate(-7deg) scale(1.03)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg) scale(1.05)}80%{transform:rotate(3deg)}}
+@keyframes lidOff{0%{transform:none}100%{transform:translate(18%,-70%) rotate(28deg)}}
+@keyframes glow{0%{opacity:0;transform:scale(.3)}60%{opacity:1}100%{opacity:.85;transform:scale(1)}}
+@keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}75%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r))}}
+@keyframes txt{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
 footer{background:var(--green2);border-top:1px solid var(--line)}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
 footer h3{margin:0 0 6px;font-size:20px}
@@ -129,6 +146,15 @@ dialog::backdrop{background:rgba(10,30,20,.55)}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="snow"></div>
+<div class="stage">
+<svg viewBox="0 0 100 100">
+<g class="glow"><circle cx="50" cy="45" r="34" fill="#ffe9a8" opacity=".35"/><path d="M50 8l4 20 18-10-10 18 20 4-20 4 10 18-18-10-4 20-4-20-18 10 10-18-20-4 20-4-10-18 18 10z" fill="#ffc93c"/></g>
+<g class="box"><ellipse cx="50" cy="95" rx="34" ry="4" fill="rgba(0,0,0,.2)"/><rect x="18" y="46" width="64" height="48" rx="6" fill="#e2453c"/><rect x="60" y="46" width="22" height="48" rx="6" fill="rgba(0,0,0,.16)"/><rect x="45" y="46" width="10" height="48" fill="#ffc93c"/></g>
+<g class="lid"><rect x="12" y="34" width="76" height="16" rx="5" fill="#e2453c"/><rect x="12" y="34" width="76" height="5" rx="3" fill="rgba(255,255,255,.45)"/><rect x="45" y="34" width="10" height="16" fill="#ffc93c"/><ellipse cx="39" cy="26" rx="12" ry="8" transform="rotate(-25 39 26)" fill="#ffc93c"/><ellipse cx="61" cy="26" rx="12" ry="8" transform="rotate(25 61 26)" fill="#ffc93c"/><circle cx="50" cy="31" r="6" fill="#ffc93c"/></g>
+</svg>
+</div>
+<p>¡Tu regalo de hoy te espera!</p><small>Toca para entrar</small></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-reto" viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-14-1 9-6 14-13 14H5z" fill="currentColor" opacity=".85"/><path d="M5 19c3-4 6-7 10-9" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-mente" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/></symbol>
@@ -192,6 +218,13 @@ dialog::backdrop{background:rgba(10,30,20,.55)}
 </dialog>
 
 <script>
+{const I=document.getElementById('intro');if(I){const st=I.querySelector('.stage'),cs=['#ffc93c','#ff6fa5','#2f7fd0','#ffffff','#f07f1f','#8cc63f'];let h='';for(let i=0;i<34;i++){const a=Math.random()*Math.PI*2,d=110+Math.random()*170;h+=`<i class="cf" style="background:${cs[i%6]};--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d-60).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;${i%3?'':'border-radius:50%;'}"></i>`}st.insertAdjacentHTML('beforeend',h);
+const done=()=>{I.remove();document.body.style.overflow=''};
+document.body.style.overflow='hidden';
+I.addEventListener('animationend',e=>{if(e.animationName==='introOut')done()});
+I.addEventListener('click',()=>{I.style.animation='introOut .3s ease forwards'});
+setTimeout(()=>{if(document.body.contains(I))done()},4000);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)done();}}
 {
 const T={reto:"Reto del día",mente:"Salud mental",dato:"¿Sabías que…?",receta:"Receta",navidad:"Feliz Navidad"};
 const D=[
